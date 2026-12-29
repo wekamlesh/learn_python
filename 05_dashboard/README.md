@@ -2,7 +2,9 @@
 
 Turn expense records into a terminal bar chart with pandas.
 
-## Predict and run
+## Lesson
+
+Predict the value and type before running the example.
 
 A DataFrame gives names to columns. Group rows by category before computing a sum for each bar.
 
@@ -14,7 +16,7 @@ python3 05_dashboard/example.py
 
 Expected output from [example.py](example.py) is `7`.
 
-## Lab · Measure frequency and spending
+### Lab · Measure frequency and spending
 
 **Predict** — If two fares add up to four units, how wide should the bus bar be?
 
@@ -38,14 +40,15 @@ The bus group has three rows and still costs four units. The tea group stays at 
 
 [Supporting reference](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.SeriesGroupBy.agg.html)
 
-## Build
+## Project
+
+Edit [work.py](work.py). Group by `category`, sum nonnegative integer `amount` values and sort categories alphabetically. Return one line per category with a space and one # per unit. Omit the final newline.
 
 1. Inspect the two columns in the fixture. Group the numeric values by their category labels.
 2. Produce one line per category in alphabetical order. Check the number of marks before combining the lines.
 3. Check the empty frame and compare the final character with the expected output.
 
-
-Edit [work.py](work.py). Group by `category`, sum nonnegative integer `amount` values and sort categories alphabetically. Return one line per category with a space and one # per unit. Omit the final newline.
+## Test
 
 The first [test](check.py) expects the following result using the setup in check.py.
 
@@ -54,11 +57,12 @@ The first [test](check.py) expects the following result using the setup in check
 "bus ####\nfood ###"
 ```
 
-```sh
-python3 05_dashboard/check.py
-```
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
-Aim for `OK`. The starter is intentionally unfinished.
+```sh
+python3 05_dashboard/check.py -v Challenge.test_example
+python3 05_dashboard/check.py -v
+```
 
 <details>
 <summary>Hint if you get stuck</summary>
@@ -71,11 +75,9 @@ Iterating a DataFrame yields column labels. Try `.items()` on the grouped totals
 
 Use repr on the returned string to expose extra spaces and newlines. A printed chart can look right while returning None.
 
-Run just the first example with `python3 05_dashboard/check.py -v Challenge.test_example`. Rerun the full file before recording a pass.
-
 **Explain** — How could you keep exact totals visible when a large purchase makes the chart too wide?
 
-## Improve and explain
+### Improve and explain
 
 Load a CSV of your own expenses, scale the bars to fit 40 columns and display exact totals alongside them. Explain how you handle a zero maximum.
 

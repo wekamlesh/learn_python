@@ -5,8 +5,10 @@
 
 What should a client see after submitting the same request twice?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../25_service/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    Task desk
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -45,7 +47,7 @@ Predict what changes before running this command.
    409 conflict
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A retry can send an equal payload without reusing the same mutable object.
 
@@ -56,8 +58,8 @@ A retry can send an equal payload without reusing the same mutable object.
    >>> retry == request, retry is request
    (True, False)
 
-Build and check
----------------
+Project
+-------
 
 Edit ``25_service/work.py``. Implement the decision rule used by the service. None means no saved title. Return 201 for new, 200 for identical and 409 for conflicting titles. Compare exactly, including case.
 
@@ -65,8 +67,13 @@ Edit ``25_service/work.py``. Implement the decision rule used by the service. No
 
    def classify(previous: str | None, incoming: str) -> int: ...
 
-Submit a new key, replay it, then change its payload. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Submit a new key, replay it, then change its payload.
+Read the checks in ``25_service/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -78,7 +85,7 @@ The untouched starter raises NotImplementedError.
    A missing record and an empty string are different states. Check for None explicitly.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Use your classifier in a separate copy of the service. Repeat the contract tests and rehearse a restart with the same database. What changes when multiple replicas need shared state?
 

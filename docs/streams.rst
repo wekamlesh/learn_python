@@ -5,8 +5,10 @@
 
 How many items are consumed by the first slice?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../14_streams/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    [0, 1, 2]
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -43,7 +45,7 @@ Predict what changes before running this command.
    empty
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A second pass over the same iterator starts at its current position.
 
@@ -53,8 +55,8 @@ A second pass over the same iterator starts at its current position.
    >>> list(events), list(events)
    ([7, 8], [])
 
-Build and check
----------------
+Project
+-------
 
 Edit ``14_streams/work.py``. Yield lists of at most size items from a single-pass iterator. Keep the final partial batch. Raise ValueError for nonpositive sizes. Never consume beyond the requested batch.
 
@@ -62,8 +64,13 @@ Edit ``14_streams/work.py``. Yield lists of at most size items from a single-pas
 
    def batches(rows, size: int): ...
 
-Ask for just one batch, then inspect the source iterator. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Ask for just one batch, then inspect the source iterator.
+Read the checks in ``14_streams/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -75,7 +82,7 @@ The untouched starter raises NotImplementedError.
    Repeatedly take a bounded slice. Check for an empty slice before yielding.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 How does doubling the batch size change peak memory and the amount of work repeated after a failure?
 

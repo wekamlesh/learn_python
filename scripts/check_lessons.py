@@ -11,6 +11,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class LessonTests(unittest.TestCase):
+    def test_article_order(self):
+        for folder in sorted(ROOT.glob("[0-9][0-9]_*")):
+            slug = folder.name.split("_", 1)[1]
+            for path, heading in [
+                (folder / "README.md", r"^## (.+)$"),
+                (ROOT / "docs" / f"{slug}.rst", r"^(.+)\n-+$"),
+            ]:
+                with self.subTest(article=path.name, project=slug):
+                    article = path.read_text()
+                    self.assertEqual(re.findall(heading, article, re.M),
+                                     ["Lesson", "Project", "Test"])
+                    _, _, lesson, _, project, _, tests = re.split(heading, article, flags=re.M)
+                    self.assertIn("example.py", lesson)
+                    self.assertIn("lab.py", lesson)
+                    self.assertIn("work.py", project)
+                    command = f"python3 {folder.name}/check.py -v"
+                    self.assertIn(f"{command} Challenge.test_example\n{command}\n",
+                                  re.sub(r"(?m)^ +", "", tests))
+
     def test_transcripts(self):
         projects = sorted(ROOT.glob("[0-9][0-9]_*"))
         self.assertEqual([int(p.name[:2]) for p in projects], list(range(1, 26)))

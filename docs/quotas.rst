@@ -5,8 +5,10 @@
 
 How many full pages fit into 23 records?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../08_quotas/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    (2, 3)
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    full=0 remainder=0
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 Exact division avoids one wasted page.
 
@@ -50,8 +52,8 @@ Exact division avoids one wasted page.
    >>> 30 // 10, 30 % 10
    (3, 0)
 
-Build and check
----------------
+Project
+-------
 
 Edit ``08_quotas/work.py``. Return the number of pages required. Reject negative counts or nonpositive sizes with ValueError.
 
@@ -59,8 +61,13 @@ Edit ``08_quotas/work.py``. Return the number of pages required. Reject negative
 
    def page_count(count: int, size: int = 10) -> int: ...
 
-Trace a count of 21 with a size of 10. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Trace a count of 21 with a size of 10.
+Read the checks in ``08_quotas/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -72,7 +79,7 @@ The untouched starter raises NotImplementedError.
    A remainder is an integer. Test whether it is nonzero before adding another page.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 A client pays per request. How would you keep one extra request from running on exact multiples?
 

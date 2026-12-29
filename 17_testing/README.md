@@ -4,9 +4,19 @@
 
 How can you verify delivery without sending a message?
 
-## Run from the repository root
+## Lesson
 
-Activate the [course environment](../README.md#setup) first. Run `python3 17_testing/example.py`. The expected output is `False`.
+Run from the repository root. Predict the value and type before running the example.
+
+Activate the [course environment](../README.md#setup) first.
+
+```sh
+python3 17_testing/example.py
+```
+
+The expected output is `False`.
+
+### Trace the lab
 
 ```console
 $ python3 17_testing/lab.py ticket-42
@@ -16,14 +26,16 @@ queued
 
 An injected callable keeps the test offline. A mock records interactions and can simulate a failure. A pytest fixture creates fresh state per test so order does not matter.
 
-Change the input with `python3 17_testing/lab.py ticket-7` and compare the result.
+### Change one input
+
+Run `python3 17_testing/lab.py ticket-7` and compare the result.
 
 ```text
 queued
 1
 ```
 
-## Build
+## Project
 
 Edit [work.py](work.py) and keep this interface.
 
@@ -35,12 +47,17 @@ Strip surrounding whitespace. Skip blank messages and return False. Otherwise se
 
 1. Observe mock calls for a blank message and a trimmed message.
 2. Read [the checks](check.py) and implement the smallest passing case.
-3. Run both commands below. Explain the first failing input before fixing it.
+
+## Test
+
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
 ```sh
 python3 17_testing/check.py -v Challenge.test_example
 python3 17_testing/check.py -v
 ```
+
+Explain the first failing input before fixing it.
 
 <details>
 <summary>Debugging hint</summary>
@@ -49,7 +66,7 @@ Check both the result and the mock call count. An assertion on the result alone 
 
 </details>
 
-## Production review
+### Production review
 
 Write a parametrized pytest case for whitespace. What requires an integration test with a real transport?
 

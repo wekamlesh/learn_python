@@ -5,8 +5,10 @@
 
 How many fields does a quoted comma create?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../15_imports/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    ['red,blue', '2']
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -43,7 +45,7 @@ Predict what changes before running this command.
    removed True
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A text buffer lets you practice resource cleanup without disk access.
 
@@ -56,8 +58,8 @@ A text buffer lets you practice resource cleanup without disk access.
    >>> stream.closed
    True
 
-Build and check
----------------
+Project
+-------
 
 Edit ``15_imports/work.py``. Read CSV text with a header containing qty. Sum nonnegative integer quantities. Raise ValueError for a missing column, blank quantity or negative amount. A header alone totals zero.
 
@@ -65,8 +67,13 @@ Edit ``15_imports/work.py``. Read CSV text with a header containing qty. Sum non
 
    def quantity(text: str) -> int: ...
 
-Read a header with no rows before adding a quoted comma. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Read a header with no rows before adding a quoted comma.
+Read the checks in ``15_imports/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -78,7 +85,7 @@ The untouched starter raises NotImplementedError.
    Use DictReader over a text stream. Validate the header separately because there may be no data rows.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 If row 80 fails, should the first 79 updates remain visible? Write down an all-or-nothing import policy.
 

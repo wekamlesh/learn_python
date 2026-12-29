@@ -4,9 +4,19 @@
 
 What should a client see after submitting the same request twice?
 
-## Run from the repository root
+## Lesson
 
-Activate the [course environment](../README.md#setup) first. Run `python3 25_service/example.py`. The expected output is `Task desk`.
+Run from the repository root. Predict the value and type before running the example.
+
+Activate the [course environment](../README.md#setup) first.
+
+```sh
+python3 25_service/example.py
+```
+
+The expected output is `Task desk`.
+
+### Trace the lab
 
 ```console
 $ python3 25_service/lab.py Read
@@ -17,7 +27,9 @@ $ python3 25_service/lab.py Read
 
 A unique database key prevents duplicates. A successful first write returns 201. An identical replay returns the original resource with 200. Reusing a key for another title returns 409. A retry must preserve both the key and the payload.
 
-Change the input with `python3 25_service/lab.py Build` and compare the result.
+### Change one input
+
+Run `python3 25_service/lab.py Build` and compare the result.
 
 ```text
 201 1
@@ -25,7 +37,7 @@ Change the input with `python3 25_service/lab.py Build` and compare the result.
 409 conflict
 ```
 
-## Build
+## Project
 
 Edit [work.py](work.py) and keep this interface.
 
@@ -37,12 +49,17 @@ Implement the decision rule used by the service. None means no saved title. Retu
 
 1. Submit a new key, replay it, then change its payload.
 2. Read [the checks](check.py) and implement the smallest passing case.
-3. Run both commands below. Explain the first failing input before fixing it.
+
+## Test
+
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
 ```sh
 python3 25_service/check.py -v Challenge.test_example
 python3 25_service/check.py -v
 ```
+
+Explain the first failing input before fixing it.
 
 <details>
 <summary>Debugging hint</summary>
@@ -51,7 +68,7 @@ A missing record and an empty string are different states. Check for None explic
 
 </details>
 
-## Production review
+### Production review
 
 Use your classifier in a separate copy of the service. Repeat the contract tests and rehearse a restart with the same database. What changes when multiple replicas need shared state?
 

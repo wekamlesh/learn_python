@@ -5,8 +5,10 @@
 
 Why can importing a module accidentally run a command?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../23_packaging/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    main
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    build/preview
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 Inspect installed distribution metadata separately from importing application code.
 
@@ -51,8 +53,8 @@ Inspect installed distribution metadata separately from importing application co
    >>> bool(version("Sphinx"))
    True
 
-Build and check
----------------
+Project
+-------
 
 Edit ``23_packaging/work.py``. Parse a required positional name and an optional --dry-run flag using argparse. Return name and flag. Invalid arguments must exit with status 2.
 
@@ -60,8 +62,13 @@ Edit ``23_packaging/work.py``. Parse a required positional name and an optional 
 
    def arguments(argv: list[str]) -> tuple[str, bool]: ...
 
-Pass an explicit list of arguments without modifying the shell. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Pass an explicit list of arguments without modifying the shell.
+Read the checks in ``23_packaging/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -73,12 +80,12 @@ The untouched starter raises NotImplementedError.
    Pass argv directly to parse_args so the caller can supply test inputs without changing sys.argv.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Build the wheel with uv build --wheel 23_packaging. Install it in a fresh environment outside the source tree. Why does that reveal missing package files?
 
 .. code-block:: shell
 
-   make package-test
+   python3 scripts/check_wheel.py
 
 `Official reference <https://packaging.python.org/en/latest/tutorials/packaging-projects/>`_

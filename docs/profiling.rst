@@ -5,8 +5,10 @@
 
 Which values survive a top-three query?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../21_profiling/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    [7, 3]
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -43,7 +45,7 @@ Predict what changes before running this command.
    allocations observed True
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 For a streaming minimum, avoid storing a sorted copy.
 
@@ -52,8 +54,8 @@ For a streaming minimum, avoid storing a sorted copy.
    >>> min(i * i for i in range(3, 50))
    9
 
-Build and check
----------------
+Project
+-------
 
 Edit ``21_profiling/work.py``. Return the k largest latencies in descending order including duplicates. Accept one-pass inputs. Return an empty list for zero and reject negative k with ValueError. Avoid materializing the input.
 
@@ -61,8 +63,13 @@ Edit ``21_profiling/work.py``. Return the k largest latencies in descending orde
 
    def slowest(values, k: int) -> list: ...
 
-Feed a generator with repeated high values. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Feed a generator with repeated high values.
+Read the checks in ``21_profiling/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -74,7 +81,7 @@ The untouched starter raises NotImplementedError.
    Look at heapq.nlargest and pass the iterator directly. Sorting every value can hide a memory problem on small fixtures.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Run python3 -m cProfile -s cumulative 21_profiling/lab.py 100000. Which calls take the most time, and how would you isolate tracing overhead?
 

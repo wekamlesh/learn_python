@@ -18,9 +18,9 @@ The learner already programs. Teach the Python idiom that helps them ship the ne
 
 ## Maintain the course
 
-- Run commands from the repository root. Use make docs-setup with uv and the local .venv. Keep projects 1–4 and 7 standard-library only. Keep examples local and deterministic. Use temporary data for side effects.
+- Run commands from the repository root. Follow README.md setup with uv and the local .venv. Keep projects 1–4 and 7 standard-library only. Keep examples local and deterministic. Use temporary data for side effects.
 - Keep example.py tiny, lab.py runnable, work.py learner-owned and check.py focused on observable behavior. Put a prediction, input and output, staged exercise, debugging clue, extension and official reference in each README. Keep Sphinx guides aligned with these contracts.
-- Run make verify after changes to examples or guides. It checks the teaching materials separately from learner work. For changes to a challenge, also run its checks and report any unfinished cases honestly.
+- Run python3 scripts/verify.py after changes to examples or guides. It checks the teaching materials separately from learner work. For changes to a challenge, also run its checks and report any unfinished cases honestly.
 - Inspect the rebuilt HTML at http://127.0.0.1:8080/ when changing navigation. Check links, code formatting and small-screen readability. Preserve progress and never claim that passing examples prove learner mastery.
 
 
@@ -28,5 +28,5 @@ The learner already programs. Teach the Python idiom that helps them ship the ne
 
 - Follow the learner's chosen track. For a fast language refresher start with 08–11. Keep projects 01–07 at their existing paths.
 - Ask what happens when the input is empty, repeated or interrupted. Choose a failure the current lesson can reproduce locally. Record how the learner detected and recovered from it.
-- Keep pytest fixtures isolated and test retries without real delays. Run make package-test for packaging edits. Follow docs/operations.rst for the capstone and keep demo services bound to loopback.
+- Keep pytest fixtures isolated and test retries without real delays. Run python3 scripts/check_wheel.py for packaging edits. Follow docs/operations.rst for the capstone and keep demo services bound to loopback.
 - For a new project, update both indexes, progress rows, and the transcript expectations in scripts/check_lessons.py. Do not commit local databases, environments or built wheels.

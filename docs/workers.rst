@@ -5,8 +5,10 @@
 
 Does output order depend on which worker finishes first?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../20_workers/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    [2, 1]
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    [3, 1, 2]
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A future carries exceptions back to the calling thread.
 
@@ -53,8 +55,8 @@ A future carries exceptions back to the calling thread.
    >>> str(job.exception())
    'bad input'
 
-Build and check
----------------
+Project
+-------
 
 Edit ``20_workers/work.py``. Use a ThreadPoolExecutor with at most limit workers. Apply worker once per item. Return results in input order, propagate errors and reject nonpositive limits.
 
@@ -62,8 +64,13 @@ Edit ``20_workers/work.py``. Use a ThreadPoolExecutor with at most limit workers
 
    def process(items, worker, limit: int) -> list: ...
 
-Run two workers with a barrier so serial execution cannot pass. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Run two workers with a barrier so serial execution cannot pass.
+Read the checks in ``20_workers/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -75,7 +82,7 @@ The untouched starter raises NotImplementedError.
    Use a context manager for shutdown. Consume the result iterator so worker exceptions surface.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Compare the two modes on tiny jobs. When would the process startup cost dominate the work?
 

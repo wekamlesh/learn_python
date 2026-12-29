@@ -3,11 +3,11 @@
 
 Turn a JSON response into a list of open tickets.
 
-Run the example
----------------
+Lesson
+------
 
 From the repository root with the :doc:`environment activated <index>`, predict
-the output before running this file.
+the value and type before running this file.
 
 .. literalinclude:: ../03_client/example.py
    :language: python
@@ -19,7 +19,7 @@ the output before running this file.
    7
 
 Follow the type changes
------------------------
+^^^^^^^^^^^^^^^^^^^^^^^
 
 An HTTP response can arrive as bytes. Decode it to text, then parse the text into Python objects. Keeping the parser independent lets you test a broken response without running a server.
 
@@ -36,7 +36,7 @@ An HTTP response can arrive as bytes. Decode it to text, then parse the text int
 Missing data inside a valid ticket differs from invalid JSON. Returning an empty list for a broken response would hide a failure from the caller.
 
 Inspect the response before filtering
--------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Predict** — Will a missing status stop the entire batch?
 
@@ -65,22 +65,28 @@ The response is valid JSON with zero tickets. Compare that with an incomplete ar
 
 `Read the supporting reference <https://docs.python.org/3/library/stdtypes.html#dict.get>`_
 
-Build and check
----------------
+Project
+-------
 
-1. Decode a valid empty array and inspect the type of the result.
-2. Keep only tickets whose status is exactly open. Use their IDs and preserve the input order.
-3. Check a missing status, a closed ticket and malformed JSON separately.
+Edit ``03_client/work.py``. Decode the JSON array. Return IDs with status ``open`` in response order. Ignore missing statuses. Let malformed JSON raise ``JSONDecodeError``.
 
 .. code-block:: python
 
    def open_ids(body: str) -> list[int]: ...
 
-Edit ``03_client/work.py``. Decode the JSON array. Return IDs with status ``open`` in response order. Ignore missing statuses. Let malformed JSON raise ``JSONDecodeError``.
+1. Decode a valid empty array and inspect the type of the result.
+2. Keep only tickets whose status is exactly open. Use their IDs and preserve the input order.
+3. Check a missing status, a closed ticket and malformed JSON separately.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
-   python3 03_client/check.py
+   python3 03_client/check.py -v Challenge.test_example
+   python3 03_client/check.py -v
 
 Put ticket 8 before ticket 3, both open. The result must keep that order. Try passing a lone opening bracket as well.
 
@@ -93,16 +99,10 @@ Debug a failing check
 
 A KeyError for status means you assumed every ticket had that field. A JSONDecodeError happens earlier, while reading the text.
 
-Run a single test while iterating, then run the full file again.
-
-.. code-block:: shell
-
-   python3 03_client/check.py -v Challenge.test_example
-
 **Explain before moving on** — Why can returning an empty list for a failed parse hide an outage?
 
 Try one more change
--------------------
+^^^^^^^^^^^^^^^^^^^
 
 Save the sample JSON as ``tickets.json`` in this project. From that folder run ``python3 -m http.server 8000 --bind 127.0.0.1``. In a second terminal use ``urllib.request.urlopen`` with a timeout to fetch ``http://127.0.0.1:8000/tickets.json``. Decode the bytes and reuse your parser. Stop the server with Ctrl+C. Explain how a timeout differs from invalid JSON.
 

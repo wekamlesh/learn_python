@@ -4,9 +4,19 @@
 
 What should a decorated function return?
 
-## Run from the repository root
+## Lesson
 
-Activate the [course environment](../README.md#setup) first. Run `python3 13_wrappers/example.py`. The expected output is `12`.
+Run from the repository root. Predict the value and type before running the example.
+
+Activate the [course environment](../README.md#setup) first.
+
+```sh
+python3 13_wrappers/example.py
+```
+
+The expected output is `12`.
+
+### Trace the lab
 
 ```console
 $ python3 13_wrappers/lab.py hello
@@ -16,14 +26,16 @@ HELLO
 
 A decorator replaces a callable when the module loads. The inner function remembers the original callable through its closure. Forward both positional and keyword arguments and preserve metadata for diagnostics.
 
-Change the input with `python3 13_wrappers/lab.py python` and compare the result.
+### Change one input
+
+Run `python3 13_wrappers/lab.py python` and compare the result.
 
 ```text
 calling normalize
 PYTHON
 ```
 
-## Build
+## Project
 
 Edit [work.py](work.py) and keep this interface.
 
@@ -35,12 +47,17 @@ Return a wrapper with a calls attribute starting at zero. Count every attempt, i
 
 1. Decorate two functions and force one to raise.
 2. Read [the checks](check.py) and implement the smallest passing case.
-3. Run both commands below. Explain the first failing input before fixing it.
+
+## Test
+
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
 ```sh
 python3 13_wrappers/check.py -v Challenge.test_example
 python3 13_wrappers/check.py -v
 ```
+
+Explain the first failing input before fixing it.
 
 <details>
 <summary>Debugging hint</summary>
@@ -49,7 +66,7 @@ Update the counter before invoking the original. Each decorated function needs i
 
 </details>
 
-## Production review
+### Production review
 
 Why would separate worker processes report different totals? Design a metric that can be aggregated.
 

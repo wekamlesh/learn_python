@@ -5,8 +5,10 @@
 
 Should a failing smoke check block a release?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../24_release/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    False
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -47,7 +49,7 @@ Predict what changes before running this command.
    ready
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 An empty set of results cannot establish readiness.
 
@@ -56,8 +58,8 @@ An empty set of results cannot establish readiness.
    >>> all([]), any([])
    (True, False)
 
-Build and check
----------------
+Project
+-------
 
 Edit ``24_release/work.py``. Require all three keys build, tests and smoke to be exactly True. Ignore unrelated keys. Empty or incomplete reports must return False.
 
@@ -65,8 +67,13 @@ Edit ``24_release/work.py``. Require all three keys build, tests and smoke to be
 
    def promote(checks: dict[str, bool]) -> bool: ...
 
-Remove one required result from an otherwise passing report. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Remove one required result from an otherwise passing report.
+Read the checks in ``24_release/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -78,12 +85,12 @@ The untouched starter raises NotImplementedError.
    An empty collection passes all(). Iterate over the required names instead of only the results you received.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Review the CI workflow. Rehearse a failing smoke check. What would prevent a rollback after a destructive schema change?
 
 .. code-block:: shell
 
-   make verify
+   python3 scripts/verify.py
 
 `Official reference <https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python>`_

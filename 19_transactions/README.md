@@ -4,9 +4,19 @@
 
 Will a failed second insert leave the first row behind?
 
-## Run from the repository root
+## Lesson
 
-Activate the [course environment](../README.md#setup) first. Run `python3 19_transactions/example.py`. The expected output is `False`.
+Run from the repository root. Predict the value and type before running the example.
+
+Activate the [course environment](../README.md#setup) first.
+
+```sh
+python3 19_transactions/example.py
+```
+
+The expected output is `False`.
+
+### Trace the lab
 
 ```console
 $ python3 19_transactions/lab.py 1
@@ -16,13 +26,15 @@ rolled back
 
 The connection context commits on normal exit and rolls back if an exception escapes. It does not close the connection. An integrity constraint prevents two jobs with the same ID.
 
-Change the input with `python3 19_transactions/lab.py 2` and compare the result.
+### Change one input
+
+Run `python3 19_transactions/lab.py 2` and compare the result.
 
 ```text
 2
 ```
 
-## Build
+## Project
 
 Edit [work.py](work.py) and keep this interface.
 
@@ -34,12 +46,17 @@ Use a clean SQLite connection with accounts(id INTEGER PRIMARY KEY, balance INTE
 
 1. Remove the receiving account and compare balances before and after.
 2. Read [the checks](check.py) and implement the smallest passing case.
-3. Run both commands below. Explain the first failing input before fixing it.
+
+## Test
+
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
 ```sh
 python3 19_transactions/check.py -v Challenge.test_example
 python3 19_transactions/check.py -v
 ```
+
+Explain the first failing input before fixing it.
 
 <details>
 <summary>Debugging hint</summary>
@@ -48,7 +65,7 @@ Use a guarded debit and check the affected row count. Let failures escape the tr
 
 </details>
 
-## Production review
+### Production review
 
 How would you prevent two clients from applying the same transfer after a timeout? Add a unique request ID in the same transaction.
 

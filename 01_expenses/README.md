@@ -2,7 +2,9 @@
 
 Find out where your money went. Each tuple holds a category and an amount in whole rupees.
 
-## Predict and run
+## Lesson
+
+Predict the value and type before running the example.
 
 Tuple unpacking names each field. The generator feeds amounts to `sum` one at a time. Predict what happens if you add another food purchase.
 
@@ -14,7 +16,7 @@ python3 01_expenses/example.py
 
 Expected output from [example.py](example.py) is `240`.
 
-## Lab · Balance vs. category totals
+### Lab · Balance vs. category totals
 
 **Predict** — Which receipt first brings spending above 200?
 
@@ -40,14 +42,15 @@ The second receipt resets spending to zero. The final balance is 15.
 
 [Supporting reference](https://docs.python.org/3/library/functions.html#enumerate)
 
-## Build
+## Project
+
+Edit [work.py](work.py). Return one total per category. Include refunds as negative amounts. Empty input gives an empty dictionary.
 
 1. Start with no rows and decide which empty container to return.
 2. Trace food 120, bus 40, food 80 on paper. After each row, write down only the key that changed.
 3. Apply a refund to one category and confirm that the other balance stays unchanged.
 
-
-Edit [work.py](work.py). Return one total per category. Include refunds as negative amounts. Empty input gives an empty dictionary.
+## Test
 
 The first [test](check.py) expects the following result.
 
@@ -56,11 +59,12 @@ The first [test](check.py) expects the following result.
 {"food": 200, "bus": 40}
 ```
 
-```sh
-python3 01_expenses/check.py
-```
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
-Aim for `OK`. The starter is intentionally unfinished.
+```sh
+python3 01_expenses/check.py -v Challenge.test_example
+python3 01_expenses/check.py -v
+```
 
 <details>
 <summary>Hint if you get stuck</summary>
@@ -73,11 +77,9 @@ Assigning a new value for every row loses earlier purchases. How could `dict.get
 
 If food ends at 80, the last receipt replaced the first. Inspect the balance just before storing the second food amount.
 
-Run just the first example with `python3 01_expenses/check.py -v Challenge.test_example`. Rerun the full file before recording a pass.
-
 **Explain** — Why does adding the values in your result reproduce the overall balance?
 
-## Improve and explain
+### Improve and explain
 
 Print a summary sorted by highest spend. Explain why the three rows produce just two keys.
 

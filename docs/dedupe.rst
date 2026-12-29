@@ -5,8 +5,10 @@
 
 Which customer appears more than once?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../09_dedupe/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    2
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    received=3 unique=1
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A copy gives you a snapshot before mutating a list.
 
@@ -54,8 +56,8 @@ A copy gives you a snapshot before mutating a list.
    >>> snapshot
    ['a', 'a']
 
-Build and check
----------------
+Project
+-------
 
 Edit ``09_dedupe/work.py``. Return distinct IDs in first-seen order, case sensitive. Leave the original list untouched.
 
@@ -63,8 +65,13 @@ Edit ``09_dedupe/work.py``. Return distinct IDs in first-seen order, case sensit
 
    def unique(ids: list[str]) -> list[str]: ...
 
-Compare two identical IDs with differently cased IDs. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Compare two identical IDs with differently cased IDs.
+Read the checks in ``09_dedupe/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -76,7 +83,7 @@ The untouched starter raises NotImplementedError.
    Sorting changes arrival order. Compare your output with the first occurrence of each ID.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 What happens to memory if the stream never ends? Design a deduplication window and explain when a replay becomes possible.
 

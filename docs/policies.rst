@@ -5,8 +5,10 @@
 
 Can the caller use a new pricing rule without checking the class name?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../12_policies/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    Parcel(grams=250)
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    0
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 Inheritance can reuse an implementation. A protocol also accepts unrelated objects with the same method.
 
@@ -56,8 +58,8 @@ Inheritance can reuse an implementation. A protocol also accepts unrelated objec
    >>> Express().fee()
    5
 
-Build and check
----------------
+Project
+-------
 
 Edit ``12_policies/work.py``. Reject negative units with ValueError. Otherwise call the supplied policy.quote exactly once, even for zero units. Return its result.
 
@@ -65,8 +67,13 @@ Edit ``12_policies/work.py``. Reject negative units with ValueError. Otherwise c
 
    def shipping(units: int, policy: Policy) -> int: ...
 
-Compare a per-unit policy with a flat fee at zero units. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Compare a per-unit policy with a flat fee at zero units.
+Read the checks in ``12_policies/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -78,7 +85,7 @@ The untouched starter raises NotImplementedError.
    The protocol is a type contract. The object passed at runtime could charge a flat fee.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Add an express policy with a minimum fee. When would inheriting a rule cause accidental coupling?
 

@@ -5,8 +5,10 @@
 
 Will binary floating point preserve tenths exactly?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../11_ledger/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    0.30
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    2.36
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 Keep an aware timestamp and convert at the reporting boundary. A single instant can fall on two calendar dates.
 
@@ -52,8 +54,8 @@ Keep an aware timestamp and convert at the reporting boundary. A single instant 
    >>> issued.astimezone(timezone(timedelta(hours=5, minutes=30))).isoformat()
    '2026-01-02T01:30:00+05:30'
 
-Build and check
----------------
+Project
+-------
 
 Edit ``11_ledger/work.py``. Sum finite decimal strings, then round once to cents using ROUND_HALF_EVEN. Return a string with two decimal places. Empty input returns 0.00.
 
@@ -61,8 +63,13 @@ Edit ``11_ledger/work.py``. Sum finite decimal strings, then round once to cents
 
    def invoice(amounts: list[str]) -> str: ...
 
-Try two amounts of 0.005 before testing refunds. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Try two amounts of 0.005 before testing refunds.
+Read the checks in ``11_ledger/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -74,7 +81,7 @@ The untouched starter raises NotImplementedError.
    Two half cents add to a full cent. Compare rounding each line with rounding the total.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Attach a timezone-aware UTC issue time to an invoice. What local date would a customer in another time zone see near midnight?
 

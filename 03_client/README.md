@@ -2,7 +2,9 @@
 
 Turn a JSON response into a list of open tickets.
 
-## Predict and run
+## Lesson
+
+Predict the value and type before running the example.
 
 `json.loads` converts JSON arrays to lists and objects to dictionaries. Keep parsing separate from network access so you can replay responses offline.
 
@@ -14,7 +16,7 @@ python3 03_client/example.py
 
 Expected output from [example.py](example.py) is `7`.
 
-## Lab · Inspect the response before filtering
+### Lab · Inspect the response before filtering
 
 **Predict** — Will a missing status stop the entire batch?
 
@@ -39,14 +41,15 @@ The response is valid JSON with zero tickets. Compare that with an incomplete ar
 
 [Supporting reference](https://docs.python.org/3/library/stdtypes.html#dict.get)
 
-## Build
+## Project
+
+Edit [work.py](work.py). Decode the JSON array. Return IDs with status `open` in response order. Ignore missing statuses. Let malformed JSON raise `JSONDecodeError`.
 
 1. Decode a valid empty array and inspect the type of the result.
 2. Keep only tickets whose status is exactly open. Use their IDs and preserve the input order.
 3. Check a missing status, a closed ticket and malformed JSON separately.
 
-
-Edit [work.py](work.py). Decode the JSON array. Return IDs with status `open` in response order. Ignore missing statuses. Let malformed JSON raise `JSONDecodeError`.
+## Test
 
 The first [test](check.py) expects the following result.
 
@@ -55,11 +58,12 @@ The first [test](check.py) expects the following result.
 [7]
 ```
 
-```sh
-python3 03_client/check.py
-```
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
-Aim for `OK`. The starter is intentionally unfinished.
+```sh
+python3 03_client/check.py -v Challenge.test_example
+python3 03_client/check.py -v
+```
 
 <details>
 <summary>Hint if you get stuck</summary>
@@ -72,11 +76,9 @@ The response is text until you decode it. Use a dictionary lookup that tolerates
 
 A KeyError for status means you assumed every ticket had that field. A JSONDecodeError happens earlier, while reading the text.
 
-Run just the first example with `python3 03_client/check.py -v Challenge.test_example`. Rerun the full file before recording a pass.
-
 **Explain** — Why can returning an empty list for a failed parse hide an outage?
 
-## Improve and explain
+### Improve and explain
 
 Save the sample JSON as `tickets.json` in this project. From that folder run `python3 -m http.server 8000 --bind 127.0.0.1`. In a second terminal use `urllib.request.urlopen` with a timeout to fetch `http://127.0.0.1:8000/tickets.json`. Decode the bytes and reuse your parser. Stop the server with Ctrl+C. Explain how a timeout differs from invalid JSON.
 

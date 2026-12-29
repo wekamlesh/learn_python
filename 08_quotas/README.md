@@ -4,9 +4,19 @@
 
 How many full pages fit into 23 records?
 
-## Run from the repository root
+## Lesson
 
-Activate the [course environment](../README.md#setup) first. Run `python3 08_quotas/example.py`. The expected output is `(2, 3)`.
+Run from the repository root. Predict the value and type before running the example.
+
+Activate the [course environment](../README.md#setup) first.
+
+```sh
+python3 08_quotas/example.py
+```
+
+The expected output is `(2, 3)`.
+
+### Trace the lab
 
 ```console
 $ python3 08_quotas/lab.py 23
@@ -15,13 +25,15 @@ full=2 remainder=3
 
 Zero records need no pages. A partially filled page costs one more request. Integer division keeps large counts exact.
 
-Change the input with `python3 08_quotas/lab.py 0` and compare the result.
+### Change one input
+
+Run `python3 08_quotas/lab.py 0` and compare the result.
 
 ```text
 full=0 remainder=0
 ```
 
-## Build
+## Project
 
 Edit [work.py](work.py) and keep this interface.
 
@@ -33,12 +45,17 @@ Return the number of pages required. Reject negative counts or nonpositive sizes
 
 1. Trace a count of 21 with a size of 10.
 2. Read [the checks](check.py) and implement the smallest passing case.
-3. Run both commands below. Explain the first failing input before fixing it.
+
+## Test
+
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
 ```sh
 python3 08_quotas/check.py -v Challenge.test_example
 python3 08_quotas/check.py -v
 ```
+
+Explain the first failing input before fixing it.
 
 <details>
 <summary>Debugging hint</summary>
@@ -47,7 +64,7 @@ A remainder is an integer. Test whether it is nonzero before adding another page
 
 </details>
 
-## Production review
+### Production review
 
 A client pays per request. How would you keep one extra request from running on exact multiples?
 

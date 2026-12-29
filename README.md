@@ -1,16 +1,41 @@
 # Python through 25 projects
 
-Turn three receipts into a spending summary, build a task API and run independent jobs concurrently. Each project has a small example, a runnable experiment and an exercise you implement yourself.
+Start with [expense totals](01_expenses/README.md) or jump to the [Python refresher](08_quotas/README.md) for projects 08–11. Run all commands from the repository root.
 
-## Start with a refund
+## Start here
 
-From the repository root, run this with Python 3.9 or later. No dependencies are needed for the first four projects.
+Projects 01–04 and 07 only need Python 3.9 or later.
+
+**1. Lesson** — Run the example, then add a refund in the lab.
 
 ```sh
+python3 01_expenses/example.py
 python3 01_expenses/lab.py 120 40 80 -10
 ```
 
-The last line should be `Receipt 4: -10 | spent 230`. Change the refund to -40 and predict the new total. Then open [the first exercise](01_expenses/README.md#build) and split the spending by category in [work.py](01_expenses/work.py).
+The example prints `240`. The lab ends with `Receipt 4: -10 | spent 230`. Change `-10` to `-40` and predict the new balance.
+
+**2. Project** — Open [work.py](01_expenses/work.py) and implement [one total per category](01_expenses/README.md#project).
+
+**3. Test** — Check your solution.
+
+```sh
+python3 01_expenses/check.py -v
+```
+
+The starter raises `NotImplementedError` until you implement it. Once you see `OK`, try a new input and record your result in [PROGRESS.md](PROGRESS.md).
+
+## Setup
+
+For the full course, install [uv](https://docs.astral.sh/uv/) and run these commands once on macOS or Linux. Skip the first line if you already have a course `.venv`.
+
+```sh
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements.txt -r docs/requirements.txt
+```
+
+In each new terminal, run `source .venv/bin/activate`. You can read every lesson directly in its README.
 
 ## Choose a project
 
@@ -42,64 +67,22 @@ The last line should be `Receipt 4: -10 | spent 230`. Change the refund to -40 a
 | [24 · Release gate](24_release/README.md) | `promote` | CI, versioned builds and rollback |
 | [25 · Task service capstone](25_service/README.md) | `classify` | API validation, persistence and idempotency |
 
-For data practice, try 01 and 05 together. For a service, work through 03, 04 and 06. Keep your place in [PROGRESS.md](PROGRESS.md).
+See the [local service guide](docs/operations.rst) for the capstone.
 
-## Production learning path
+## Optional browser preview
 
-Keep your original project numbers. Move between tracks as needed.
-
-- **Core Python** · 08–11, then 01–03 for practical input handling.
-- **Design and data** · 12–15, then 04–05 for storage and analysis.
-- **Reliable services** · 06–07 and 16–19 for configuration, testing and recovery.
-- **Runtime behavior** · 20–22 for concurrency, profiling and telemetry.
-- **Delivery** · 23–25 for packaging, CI and the [local service runbook](docs/operations.rst).
-
-Use `make service` to start [Task desk](http://127.0.0.1:8000/docs) on loopback. Keep the course server on port 8080. The service is a local training example with no authentication. Use synthetic data only.
-
-## Setup
-
-Use a terminal with [uv](https://docs.astral.sh/uv/) and Make. The commands below assume macOS or Linux. The repository uses Python 3.9.6 locally. Python 3.12 is also a suitable choice for a fresh environment.
+After [setup](#setup), build the guides and start the local server.
 
 ```sh
-make docs-setup
-source .venv/bin/activate
-make docs-serve
+python3 -m sphinx -b html docs docs/_build/html
+python3 -m http.server 8080 --bind 127.0.0.1 --directory docs/_build/html
 ```
 
-Setup creates or reuses `.venv` and installs both requirements files. Activate the environment in each new shell for pandas and FastAPI. Open [the course](http://127.0.0.1:8080/) and leave the server running while you work in another terminal. Stop it with Ctrl+C. If the port is busy, use `make docs-serve PORT=8081` and visit port 8081.
+Open [the course](http://127.0.0.1:8080/). Press Ctrl+C to stop the server.
 
-## Work through one feature
+## Course checks
 
-1. Run `example.py` and predict its output. Use `lab.py --help` to discover inputs.
-2. Edit the project's `work.py`. The initial stub is intentionally unfinished.
-3. Run a focused test, then the entire challenge. For the expense tracker use the commands below.
-4. Try an unseen input. Record your result and explain one design choice. Ask for a hint or review using the [coaching guide](AGENTS.md).
+- `python3 scripts/verify.py` builds the guides and checks the examples, labs and integration tests.
+- `python3 scripts/check_wheel.py` builds and tests the project 23 CLI in a temporary environment.
 
-```sh
-python3 01_expenses/check.py -v Challenge.test_example
-python3 01_expenses/check.py -v
-```
-
-If a check fails, read the last traceback line first. Compare the actual value **and type** to the expected result. A function that prints the right answer may still return `None`.
-
-## Maintain the guides
-
-| Command | Result |
-| --- | --- |
-| `make docs` | Rebuild [Sphinx sources](docs/) into `docs/_build/html`. Refresh the browser after edits. |
-| `make docs-test` | Build with warnings treated as errors and run the interactive examples. |
-| `make verify` | Also replay all 25 examples, 25 labs and 18 input variations, plus pytest integration checks against the documentation. |
-
-Run `make package-test` for an isolated wheel build and CLI smoke check. The course checks run separately from your challenge tests. A green documentation build leaves your progress checklist unchanged.
-
-## Reproduce the CI environment
-
-The workflow checks Python 3.12 with [pinned versions](requirements-ci.txt). Keep this separate from the default classroom environment.
-
-```sh
-uv venv --python 3.12 .venv-ci
-uv pip install --python .venv-ci/bin/python -r requirements-ci.txt -r requirements.txt -r docs/requirements.txt
-make verify package-test PYTHON=.venv-ci/bin/python
-```
-
-When changing dependencies, regenerate the pins with the command at the top of the file. Review the diff and rerun the checks before using the new set.
+These checks run separately from your exercises. The [CI workflow](.github/workflows/course.yml) uses Python 3.12 and [pinned dependencies](requirements-ci.txt).

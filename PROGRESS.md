@@ -1,6 +1,6 @@
 # Python progress
 
-Start with [expense totals](01_expenses/README.md#build). Resume the first unchecked stage on your next visit.
+Start with [expense totals](01_expenses/README.md#lesson). Resume the first unchecked stage on your next visit.
 
 | Project | Built independently | Checks passed | Explained | Evidence or revisit |
 | --- | --- | --- | --- | --- |

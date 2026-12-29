@@ -5,8 +5,10 @@
 
 What is the total delay before attempt four?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../18_retries/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    [1, 2, 4]
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -43,7 +45,7 @@ Predict what changes before running this command.
    total 0
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 Simulate a timeout followed by a successful read without sleeping.
 
@@ -57,8 +59,8 @@ Simulate a timeout followed by a successful read without sleeping.
    ...     print(fetch())
    ok
 
-Build and check
----------------
+Project
+-------
 
 Edit ``18_retries/work.py``. Call fetch up to attempts times. Retry only TimeoutError. Call sleep with delays 1, 2, 4 and then at most 8 seconds. Return the first success or re-raise the final error. Reject attempts below one.
 
@@ -66,8 +68,13 @@ Edit ``18_retries/work.py``. Call fetch up to attempts times. Retry only Timeout
 
    def retry(fetch, sleep, attempts: int): ...
 
-Script two timeouts followed by success using a mock. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Script two timeouts followed by success using a mock.
+Read the checks in ``18_retries/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -79,7 +86,7 @@ The untouched starter raises NotImplementedError.
    Inject sleep so tests can inspect delays without waiting. Never delay after the final failure.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Add a total deadline and jitter for many clients. Which failures need immediate attention instead of a retry?
 

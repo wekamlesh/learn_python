@@ -5,8 +5,10 @@
 
 How can you verify delivery without sending a message?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../17_testing/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    False
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -43,7 +45,7 @@ Predict what changes before running this command.
    1
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A mock can enforce the call signature of a real dependency.
 
@@ -54,8 +56,8 @@ A mock can enforce the call signature of a real dependency.
    >>> _ = send("hi")
    >>> send.assert_called_once_with("hi")
 
-Build and check
----------------
+Project
+-------
 
 Edit ``17_testing/work.py``. Strip surrounding whitespace. Skip blank messages and return False. Otherwise send the trimmed text once and return True. Propagate delivery exceptions.
 
@@ -63,8 +65,13 @@ Edit ``17_testing/work.py``. Strip surrounding whitespace. Skip blank messages a
 
    def notify(send, text: str) -> bool: ...
 
-Observe mock calls for a blank message and a trimmed message. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Observe mock calls for a blank message and a trimmed message.
+Read the checks in ``17_testing/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -76,7 +83,7 @@ The untouched starter raises NotImplementedError.
    Check both the result and the mock call count. An assertion on the result alone misses duplicate sends.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Write a parametrized pytest case for whitespace. What requires an integration test with a real transport?
 

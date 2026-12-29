@@ -2,7 +2,9 @@
 
 Preview a cleanup of your Downloads folder without moving files.
 
-## Predict and run
+## Lesson
+
+Predict the value and type before running the example.
 
 `Path` joins components with `/`. Inspect the last suffix and normalize case before grouping.
 
@@ -14,7 +16,7 @@ python3 02_organizer/example.py
 
 Expected output from [example.py](example.py) is `.jpg`.
 
-## Lab · Read paths without moving files
+### Lab · Read paths without moving files
 
 **Predict** — How many suffixes does a hidden file have?
 
@@ -39,14 +41,15 @@ The quotes keep the space inside one filename. README has no suffix.
 
 [Supporting reference](https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.suffixes)
 
-## Build
+## Project
+
+Edit [work.py](work.py). For a single filename, return `extension/original_name`. Use the last extension in lowercase without the dot. Use `other` when there is no extension.
 
 1. Classify one ordinary filename and keep its spelling intact.
 2. Decide which part to normalize for a mixed-case extension. Compare a hidden file with an archive.
 3. Return the planned relative path as text. No file should be created or moved.
 
-
-Edit [work.py](work.py). For a single filename, return `extension/original_name`. Use the last extension in lowercase without the dot. Use `other` when there is no extension.
+## Test
 
 The first [test](check.py) expects the following result.
 
@@ -55,11 +58,12 @@ The first [test](check.py) expects the following result.
 "jpg/Photo.JPG"
 ```
 
-```sh
-python3 02_organizer/check.py
-```
+Run the first case, then the full suite. The starter is unfinished. Look for `OK` after both runs.
 
-Aim for `OK`. The starter is intentionally unfinished.
+```sh
+python3 02_organizer/check.py -v Challenge.test_example
+python3 02_organizer/check.py -v
+```
 
 <details>
 <summary>Hint if you get stuck</summary>
@@ -72,11 +76,9 @@ A leading dot can indicate a hidden file. Compare `Path('.env').suffix` with spl
 
 If the folder contains a leading dot, inspect the exact suffix value. If the filename changes case, check where you called lower().
 
-Run just the first example with `python3 02_organizer/check.py -v Challenge.test_example`. Rerun the full file before recording a pass.
-
 **Explain** — What would happen if you used the first suffix for a compressed archive?
 
-## Improve and explain
+### Improve and explain
 
 Preview a list of moves in a temporary directory. Raise and catch `FileExistsError` if the target already exists. Explain how you avoid overwrites.
 

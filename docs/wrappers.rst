@@ -5,8 +5,10 @@
 
 What should a decorated function return?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../13_wrappers/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    12
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -43,7 +45,7 @@ Predict what changes before running this command.
    PYTHON
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A default mutable argument survives across calls. Prefer a fresh local container when requests must be isolated.
 
@@ -55,8 +57,8 @@ A default mutable argument survives across calls. Prefer a fresh local container
    >>> remember("a"), remember("b")
    (1, 2)
 
-Build and check
----------------
+Project
+-------
 
 Edit ``13_wrappers/work.py``. Return a wrapper with a calls attribute starting at zero. Count every attempt, including failures. Preserve the name, arguments, return value and exceptions.
 
@@ -64,8 +66,13 @@ Edit ``13_wrappers/work.py``. Return a wrapper with a calls attribute starting a
 
    def count_calls(fn): ...
 
-Decorate two functions and force one to raise. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Decorate two functions and force one to raise.
+Read the checks in ``13_wrappers/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -77,7 +84,7 @@ The untouched starter raises NotImplementedError.
    Update the counter before invoking the original. Each decorated function needs its own state.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Why would separate worker processes report different totals? Design a metric that can be aggregated.
 

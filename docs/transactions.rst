@@ -5,8 +5,10 @@
 
 Will a failed second insert leave the first row behind?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../19_transactions/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    False
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -42,7 +44,7 @@ Predict what changes before running this command.
    2
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 The connection context finishes a transaction while leaving the connection usable.
 
@@ -56,8 +58,8 @@ The connection context finishes a transaction while leaving the connection usabl
    (0,)
    >>> db.close()
 
-Build and check
----------------
+Project
+-------
 
 Edit ``19_transactions/work.py``. Use a clean SQLite connection with accounts(id INTEGER PRIMARY KEY, balance INTEGER). Move a positive integer from ID 1 to ID 2 in one transaction. Raise ValueError for insufficient funds, missing accounts or invalid amount. Leave balances unchanged on any error.
 
@@ -65,8 +67,13 @@ Edit ``19_transactions/work.py``. Use a clean SQLite connection with accounts(id
 
    def transfer(db, amount: int) -> None: ...
 
-Remove the receiving account and compare balances before and after. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Remove the receiving account and compare balances before and after.
+Read the checks in ``19_transactions/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -78,7 +85,7 @@ The untouched starter raises NotImplementedError.
    Use a guarded debit and check the affected row count. Let failures escape the transaction block.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 How would you prevent two clients from applying the same transfer after a timeout? Add a unique request ID in the same transaction.
 

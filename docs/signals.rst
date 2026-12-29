@@ -5,8 +5,10 @@
 
 What fields should be useful after a request fails?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../22_signals/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    WARNING
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    INFO {"status": 200}
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 A metric label can group many individual responses.
 
@@ -50,8 +52,8 @@ A metric label can group many individual responses.
    >>> [code // 100 for code in (200, 201, 408, 503)]
    [2, 2, 4, 5]
 
-Build and check
----------------
+Project
+-------
 
 Edit ``22_signals/work.py``. Return only the request_id, status and a level of ERROR for status 500 or higher, INFO otherwise. Require both fields and raise KeyError if missing. Leave the input unchanged.
 
@@ -59,8 +61,13 @@ Edit ``22_signals/work.py``. Return only the request_id, status and a level of E
 
    def event(request: dict) -> dict: ...
 
-Include a token in the input and inspect the returned keys. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Include a token in the input and inspect the returned keys.
+Read the checks in ``22_signals/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -72,7 +79,7 @@ The untouched starter raises NotImplementedError.
    Construct a fresh record from allowed fields. Removing a few known secrets leaves unexpected fields behind.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 Measure failures divided by all requests over five minutes. How would you distinguish no traffic from zero failures?
 

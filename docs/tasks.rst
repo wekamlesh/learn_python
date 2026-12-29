@@ -3,11 +3,11 @@
 
 Track unfinished work in a small SQLite database.
 
-Run the example
----------------
+Lesson
+------
 
 From the repository root with the :doc:`environment activated <index>`, predict
-the output before running this file.
+the value and type before running this file.
 
 .. literalinclude:: ../04_tasks/example.py
    :language: python
@@ -19,7 +19,7 @@ the output before running this file.
    False
 
 Read a row from SQLite
-----------------------
+^^^^^^^^^^^^^^^^^^^^^^
 
 The dataclass gives each task named fields and a default completion state. The database stores the same state as 0 or 1. Inspect the shape of a query result before mapping it to your return type.
 
@@ -38,7 +38,7 @@ The dataclass gives each task named fields and a default completion state. The d
 The comma makes a one-element tuple. Here you opened the connection yourself. In the exercise, the caller owns the connection and needs to reuse it.
 
 Change one record at a time
----------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **Predict** — After finishing task 1, how many records remain in the table?
 
@@ -67,22 +67,28 @@ No ID matches. Updated is zero and both tasks remain pending.
 
 `Read the supporting reference <https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries>`_
 
-Build and check
----------------
+Project
+-------
 
-1. Read the fixture in check.py. Identify the column that records completion and the one that determines order.
-2. Request only the columns needed to produce a list of titles. Inspect one returned row before converting it.
-3. Check the result after finishing the first task. Keep the supplied connection usable by its caller.
+Edit ``04_tasks/work.py``. Query the provided ``tasks(id INTEGER PRIMARY KEY, title TEXT, done INTEGER)`` table. Return titles with ``done = 0`` ordered by ascending ID. Leave the connection open.
 
 .. code-block:: python
 
    def pending(db: sqlite3.Connection) -> list[str]: ...
 
-Edit ``04_tasks/work.py``. Query the provided ``tasks(id INTEGER PRIMARY KEY, title TEXT, done INTEGER)`` table. Return titles with ``done = 0`` ordered by ascending ID. Leave the connection open.
+1. Read the fixture in check.py. Identify the column that records completion and the one that determines order.
+2. Request only the columns needed to produce a list of titles. Inspect one returned row before converting it.
+3. Check the result after finishing the first task. Keep the supplied connection usable by its caller.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
-   python3 04_tasks/check.py
+   python3 04_tasks/check.py -v Challenge.test_example
+   python3 04_tasks/check.py -v
 
 Try IDs 3, 2 and 1 in that insertion order with only ID 2 complete. The returned titles should correspond to IDs 1 and 3, in that order.
 
@@ -95,16 +101,10 @@ Debug a failing check
 
 If the result looks like a list of one-item tuples, inspect row[0]. If the order changes between datasets, check your SQL ordering.
 
-Run a single test while iterating, then run the full file again.
-
-.. code-block:: shell
-
-   python3 04_tasks/check.py -v Challenge.test_example
-
 **Explain before moving on** — Which function should close a database connection supplied by another caller?
 
 Try one more change
--------------------
+^^^^^^^^^^^^^^^^^^^
 
 Build a ``TaskStore`` class with typed add and finish methods. Bind values with SQL placeholders. Reopen a file-backed database to verify persistence and explain when changes are committed.
 

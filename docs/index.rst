@@ -1,6 +1,9 @@
 Python through 25 projects
 ==========================
 
+Every article follows **Lesson → Project → Test**. Explore a Python example,
+build a feature in ``work.py``, then run the checks in ``check.py``.
+
 **Start with a refund.** Three purchases cost 120, 40 and 80 rupees.
 A refund arrives for 10. Predict the final balance, then run the first lab
 from the repository root.
@@ -91,21 +94,23 @@ Choose a route
 Run a lesson
 ------------
 
-Use **uv** and **Make** from the repository root. Run setup once and
-activate the environment in each new terminal.
+Projects 01–04 and 07 need only Python. For the full course, use **uv**
+from the repository root. Skip the first command if you already have a
+course environment. In new terminals, repeat only the activation step.
 
 .. code-block:: shell
 
-   make docs-setup
+   uv venv --python 3.12
    source .venv/bin/activate
+   uv pip install -r requirements.txt -r docs/requirements.txt
 
-#. **Predict** the output of ``example.py``. Run it to check your reasoning.
-#. **Experiment** with ``lab.py``. Pass ``--help`` to see the inputs. The
+#. **Lesson** — Predict the output of ``example.py``. Run it to check your reasoning.
+   Experiment with ``lab.py``. Pass ``--help`` to see the inputs. The
    labs use local data, so you can run them repeatedly.
-#. **Implement** one behavior in ``work.py``. For snippets marked
+#. **Project** — Implement one behavior in ``work.py``. For snippets marked
    ``>>>``, start ``python3`` and type the code after the prompt.
    Use ``exit()`` to return to the shell.
-#. **Check** your work. Run the first test alone, then the full suite.
+#. **Test** — Run the first test alone, then the full suite.
 
 .. code-block:: shell
 
@@ -132,12 +137,12 @@ Read a failure
      - Activate the environment and check the interpreter with
        ``python3 -c "import sys; print(sys.executable)"``.
    * - Address already in use
-     - Use ``make docs-serve PORT=8081`` for a second preview.
+     - Change the preview port from 8080 to 8081 in the README command.
        Keep port 8000 free for API practice.
 
 Rebuild after editing
 ----------------------
 
-Run ``make verify`` in a second terminal to rebuild the HTML, test the
+Run ``python3 scripts/verify.py`` in a second terminal to rebuild the HTML, test the
 interactive snippets and check the sample transcripts. Refresh the browser
 afterward. The verification command leaves your exercise files alone.

@@ -5,8 +5,10 @@
 
 Does a prefix match validate the whole record?
 
-Run the example
----------------
+Lesson
+------
+
+Predict the value and type before running the example from the repository root.
 
 .. literalinclude:: ../10_parser/example.py
    :language: python
@@ -17,7 +19,7 @@ Run the example
    True
 
 Trace the lab
--------------
+^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -41,7 +43,7 @@ Predict what changes before running this command.
    invalid
 
 Inspect the behavior
---------------------
+^^^^^^^^^^^^^^^^^^^^
 
 Python recognizes non-ASCII digits. Check the alphabet when a protocol requires ASCII.
 
@@ -50,8 +52,8 @@ Python recognizes non-ASCII digits. Check the alphabet when a protocol requires 
    >>> "٢".isdigit(), "٢".isascii()
    (True, False)
 
-Build and check
----------------
+Project
+-------
 
 Edit ``10_parser/work.py``. Accept an uppercase ASCII method, one space and a three-digit ASCII status from 100 through 599. Raise ValueError otherwise.
 
@@ -59,8 +61,13 @@ Edit ``10_parser/work.py``. Accept an uppercase ASCII method, one space and a th
 
    def status(line: str) -> int: ...
 
-Start with GET 200 and then add a trailing space. Work through the example first and then repeat with the full test file.
-The untouched starter raises NotImplementedError.
+Start with GET 200 and then add a trailing space.
+Read the checks in ``10_parser/check.py`` and implement the smallest passing case.
+
+Test
+----
+
+Run the first case, then the full suite. The starter is unfinished. Look for ``OK`` after both runs.
 
 .. code-block:: shell
 
@@ -72,7 +79,7 @@ The untouched starter raises NotImplementedError.
    Check the shape before converting the status. A string with leading signs can still be accepted by int.
 
 Production review
------------------
+^^^^^^^^^^^^^^^^^
 
 How would you count bad records without logging raw lines containing personal data?
 
